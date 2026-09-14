@@ -1,27 +1,23 @@
-import type { CountryCard } from '../../types/country'
+import type { Country, CountryCard } from '../../types/country'
+import { toCountryCard } from '../../utils/mapping'
 import Card from './Card'
 
-export const List: React.FC<{
-  countries: CountryCard[]
-}> = ({ countries }) => {
+export const List: React.FC<{ countries: Country[] }> = ({ countries }) => {
+  const countriesList: CountryCard[] = countries.map(toCountryCard)
+
   return (
     <div>
-      {countries.map((country, i) => {
-        // const code = country.cca3
-        // console.log(code)
-        // const uid = code.toLowerCase()
-        return (
-          <Card
-            key={`country-${i}`}
-            cca3={country.cca3}
-            name={country.name.common}
-            population={country.population}
-            region={country.region}
-            capital={country.capital}
-            flag={country.flag} 
+      {countriesList.map(({ cca3, name, population, region, capitals, flag }) => (
+        <Card
+            key={`country-${cca3}`}
+            cca3={cca3}
+            name={name}
+            population={population}
+            region={region}
+            capitals={capitals}
+            flag={flag} 
           />
-        )
-      })}
+      ))}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getAllCountries } from '../services/api'
-import type { Country, CountryCard } from '../types/country'
+import type { Country } from '../types/country'
 
 export const useCountries = (name?: string, code?: string) => {
   const [countries, setCountries] = useState<Country[]>([])

@@ -5,16 +5,16 @@ export default function Card({
   name,
   population,
   region,
-  capital,
+  capitals,
   flag
-}: CountryCard) {
+}: Readonly<CountryCard>) {
   return (
-    <article id={cca3}>
+    <article id={`country-${cca3}`} className="country-card">
       <h2>{name}</h2>
       <p>{population}</p>
       <p>{region}</p>
-      <p>{capital}</p>
-      <img src={flag} alt={name} />
+      <p>{capitals.map(cap => cap)}</p>
+      {flag && <img src={flag} alt={name} />}
     </article>
   )
 }

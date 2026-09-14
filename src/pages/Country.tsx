@@ -5,7 +5,13 @@ function Country() {
 
   return (
     <>
-      <h1 style={{ textTransform: 'capitalize' }}>{params.country}</h1>
+      <header>
+        <h1>{params.country}</h1>
+      </header>
+
+      <main>
+        details
+      </main>
     </>
   )
 }
