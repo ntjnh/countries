@@ -5,11 +5,25 @@ import { List } from './components/countries/List'
 function App() {
   
   return (
-    <>
-      <h1>Countries</h1>
+    <div className="container">
+      <div className="controls">
+        <div>
+          <input type="text" placeholder="Search for a country..." />
+        </div>
 
+        <div>
+          <select>
+            <option value="">Filter by Region</option>
+            <option value="africa">Africa</option>
+            <option value="america">America</option>
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="oceania">Oceania</option>
+          </select>
+        </div>
+      </div> 
       <List countries={useCountries()} />
-    </>
+    </div>
   )
 }
 

@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router'
 import type { CountryCard } from '../../types/country'
 
 export default function Card({
@@ -5,16 +6,20 @@ export default function Card({
   name,
   population,
   region,
-  capital,
+  capitals,
   flag
-}: CountryCard) {
+}: Readonly<CountryCard>) {
   return (
-    <article id={cca3}>
-      <h2>{name}</h2>
+    <article id={`country-${cca3}`} className="country-card">
+      {flag && <img src={flag} alt={name} />}
+      <h2>
+        <NavLink to={`/country/${cca3}`}>
+          {name}
+        </NavLink>
+      </h2>
       <p>{population}</p>
       <p>{region}</p>
-      <p>{capital}</p>
-      <img src={flag} alt={name} />
+      <p>{capitals.join(', ')}</p>
     </article>
   )
 }

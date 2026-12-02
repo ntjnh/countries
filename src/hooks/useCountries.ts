@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { getAllCountries } from '../services/api'
-import type { Country, CountryCard } from '../types/country'
+import { getAllCountries, getCountryByCode } from '../services/api'
+import type { Country } from '../types/country'
 
-export const useCountries = (name?: string, code?: string) => {
+export const useCountries = () => {
   const [countries, setCountries] = useState<Country[]>([])
 
   useEffect(() => {
@@ -16,9 +16,32 @@ export const useCountries = (name?: string, code?: string) => {
     }
 
     loadCountries()
-  }, [name, code])
+  }, [])
 
   return countries
+}
+
+export const useCountry = (code?: string) => {
+  const [country, setCountry] = useState<Country>()
+
+  useEffect(() => {
+    const loadCountry = async () => {
+      try {
+        if (code) {
+          const countryInfo: Country = await getCountryByCode(code)
+          setCountry(countryInfo)
+        } else {
+          throw new Error('No country code provided.')
+        }
+      } catch(err) {
+        console.error(err)
+      }
+    }
+
+    loadCountry()
+  }, [code])
+
+  return country
 }
 
 /*
